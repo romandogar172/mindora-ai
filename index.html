@@ -1,0 +1,689 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090914">
+<title>MINDORA AI - All in One AI</title>
+
+<style>
+:root {
+  --bg:#090914;
+  --panel:#121225;
+  --panel2:#191931;
+  --purple:#965cff;
+  --blue:#438cff;
+  --text:#f5f3ff;
+  --muted:#a19db9;
+  --border:#302b49;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+/* LOGIN */
+#loginScreen{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:radial-gradient(circle at top,#29204d,#090914 65%);
+}
+.login-card{
+  width:100%;
+  max-width:410px;
+  padding:35px 25px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:20px;
+  text-align:center;
+}
+.logo{
+  font-size:30px;
+  font-weight:900;
+  letter-spacing:1px;
+  background:linear-gradient(90deg,#bd8cff,#55aaff);
+  color:transparent;
+  background-clip:text;
+}
+.subtitle{color:var(--muted);font-size:13px;margin:10px 0 30px}
+.field{
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#0c0c19;
+  color:white;
+  outline:none;
+}
+.primary{
+  border:0;
+  border-radius:10px;
+  padding:13px 18px;
+  background:linear-gradient(100deg,var(--purple),var(--blue));
+  color:white;
+  font-weight:bold;
+}
+.login-card .primary{width:100%;margin-top:12px}
+.small{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* APP */
+#app{min-height:100vh;display:flex}
+.sidebar{
+  width:255px;
+  background:#10101e;
+  border-right:1px solid var(--border);
+  padding:22px 15px;
+  display:flex;
+  flex-direction:column;
+}
+.brand{padding:5px 10px 28px}
+.brand .logo{font-size:23px}
+.brand small{color:var(--muted);font-size:10px;letter-spacing:1px}
+.nav-label{
+  color:#77738f;
+  font-size:10px;
+  font-weight:bold;
+  margin:15px 10px 8px;
+  letter-spacing:1px;
+}
+.nav-btn{
+  width:100%;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  border:0;
+  padding:12px;
+  margin:3px 0;
+  border-radius:9px;
+  color:#c8c4dc;
+  background:transparent;
+  text-align:left;
+}
+.nav-btn:hover,.nav-btn.active{
+  background:#29213f;
+  color:white;
+}
+.sidebar-bottom{
+  margin-top:auto;
+  padding:15px 8px 0;
+  color:var(--muted);
+  font-size:12px;
+  border-top:1px solid var(--border);
+}
+.main{flex:1;min-width:0}
+.topbar{
+  height:67px;
+  padding:0 25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:#090914ee;
+  backdrop-filter:blur(12px);
+}
+.topbar strong{font-size:15px}
+.top-right{display:flex;align-items:center;gap:12px}
+.avatar{
+  width:35px;height:35px;border-radius:50%;
+  background:linear-gradient(135deg,var(--purple),var(--blue));
+  display:grid;place-items:center;font-weight:bold;
+}
+#mobileMenu{display:none}
+.content{
+  max-width:1100px;
+  margin:auto;
+  padding:30px 25px 60px;
+}
+.page{display:none}
+.page.active{display:block}
+.heading{font-size:26px;margin:0 0 9px}
+.description{color:var(--muted);font-size:14px;line-height:1.6}
+.hero{
+  padding:45px 20px;
+  text-align:center;
+  border:1px solid var(--border);
+  border-radius:19px;
+  background:radial-gradient(circle at 50% 0,#352257,#17152b 60%,#111122);
+  margin-bottom:25px;
+}
+.hero h1{
+  font-size:clamp(30px,5vw,48px);
+  margin:0 0 12px;
+  background:linear-gradient(90deg,#c49aff,#63b2ff);
+  color:transparent;
+  background-clip:text;
+}
+.hero p{color:#c1bdd5;line-height:1.7}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+  margin-top:23px;
+}
+.card{
+  padding:20px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  transition:.2s;
+  cursor:pointer;
+}
+.card:hover{
+  border-color:var(--purple);
+  transform:translateY(-3px);
+}
+.card-icon{font-size:29px}
+.card h3{font-size:16px;margin:13px 0 7px}
+.card p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+.tool-box{
+  margin-top:22px;
+  padding:22px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:var(--panel);
+}
+textarea{
+  width:100%;
+  min-height:130px;
+  resize:vertical;
+  background:#0c0c19;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px;
+  color:white;
+  outline:none;
+  line-height:1.6;
+}
+.tool-input{
+  width:100%;
+  padding:13px;
+  margin:10px 0;
+  border:1px solid var(--border);
+  background:#0c0c19;
+  border-radius:10px;
+  color:white;
+  outline:none;
+}
+.tool-output{
+  padding:16px;
+  background:#0b0b18;
+  border:1px solid var(--border);
+  border-radius:10px;
+  margin-top:18px;
+  color:#d6d1ea;
+  white-space:pre-wrap;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.secondary{
+  background:#24213b;
+  border:1px solid var(--border);
+  color:white;
+  padding:11px 15px;
+  border-radius:9px;
+}
+.preview{
+  max-width:100%;
+  max-height:360px;
+  object-fit:contain;
+  border-radius:12px;
+  margin-top:15px;
+}
+.status{
+  color:#8ce0ae;
+  font-size:11px;
+}
+.footer{
+  text-align:center;
+  color:#77738e;
+  font-size:11px;
+  margin-top:35px;
+}
+.notice{
+  padding:12px;
+  background:#211d35;
+  border:1px solid #42345f;
+  color:#d7c9ff;
+  border-radius:10px;
+  font-size:12px;
+  line-height:1.6;
+  margin-top:15px;
+}
+@media(max-width:850px){
+  .sidebar{
+    position:fixed;
+    top:67px;bottom:0;left:0;
+    z-index:10;
+    transform:translateX(-100%);
+    transition:.25s;
+  }
+  .sidebar.open{transform:translateX(0)}
+  #mobileMenu{display:block}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){
+  .content{padding:20px 14px 45px}
+  .topbar{padding:0 14px}
+  .grid{gap:10px}
+  .card{padding:14px}
+  .hero{padding:35px 14px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN SCREEN -->
+<section id="loginScreen">
+  <div class="login-card">
+    <div class="logo">MINDORA AI</div>
+    <p class="subtitle">ONE APP. ENDLESS INTELLIGENCE.</p>
+
+    <h2>Welcome Back</h2>
+    <p class="description">Sign in to your AI workspace.</p>
+
+    <form id="loginForm">
+      <input class="field" id="email"
+        type="email" placeholder="Email address" required>
+      <input class="field" id="password"
+        type="password" placeholder="Password" required>
+      <button class="primary" type="submit">Sign In →</button>
+    </form>
+    <p class="small">MINDORA AI · Version 1.0</p>
+    <p class="small">Demo login only. Secure authentication is not yet connected.</p>
+  </div>
+</section>
+
+<!-- MAIN APP -->
+<div id="app" class="hidden">
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="logo">MINDORA AI</div>
+    <small>ONE APP. ENDLESS INTELLIGENCE.</small>
+  </div>
+
+  <div class="nav-label">MAIN MENU</div>
+  <button class="nav-btn active" data-page="home">🏠 Dashboard</button>
+  <button class="nav-btn" data-page="chat">✦ AI Chat</button>
+
+  <div class="nav-label">AI CREATION</div>
+  <button class="nav-btn" data-page="image">🎨 Image Generator</button>
+  <button class="nav-btn" data-page="video">🎬 Video Generator</button>
+  <button class="nav-btn" data-page="voice">🎙️ Voice Generator</button>
+  <button class="nav-btn" data-page="photo">🖼️ Photo Editor</button>
+
+  <div class="nav-label">PRODUCTIVITY</div>
+  <button class="nav-btn" data-page="writing">✍️ Writing Assistant</button>
+  <button class="nav-btn" data-page="study">📚 Study Helper</button>
+  <button class="nav-btn" data-page="tools">⚙️ AI Tools</button>
+
+  <div class="nav-label">ACCOUNT</div>
+  <button class="nav-btn" data-page="settings">⚙️ Settings</button>
+
+  <div class="sidebar-bottom">
+    Built by Umaiz Dogar<br>
+    MINDORA AI © 2026
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="top-right">
+      <button class="secondary" id="mobileMenu">☰</button>
+      <strong>MINDORA AI</strong>
+    </div>
+    <div class="top-right">
+      <span class="status">● Workspace</span>
+      <div class="avatar" id="avatar">U</div>
+    </div>
+  </header>
+
+  <div class="content">
+
+  <!-- HOME -->
+  <section class="page active" id="home">
+    <div class="hero">
+      <h1>Think Beyond Limits.</h1>
+      <p>Your intelligent workspace for creativity,<br>
+      learning and productivity.</p>
+      <button class="primary" onclick="showPage('chat')">
+        Start AI Chat →
+      </button>
+    </div>
+
+    <h2 class="heading">Explore AI Tools</h2>
+    <p class="description">Everything you need in one place.</p>
+
+    <div class="grid">
+      <div class="card" onclick="showPage('chat')">
+        <div class="card-icon">✦</div>
+        <h3>AI Chat</h3>
+        <p>Ask questions and explore ideas.</p>
+      </div>
+      <div class="card" onclick="showPage('image')">
+        <div class="card-icon">🎨</div>
+        <h3>Image Generator</h3>
+        <p>Create images using AI.</p>
+      </div>
+      <div class="card" onclick="showPage('video')">
+        <div class="card-icon">🎬</div>
+        <h3>Video Generator</h3>
+        <p>Create videos from text or images.</p>
+      </div>
+      <div class="card" onclick="showPage('voice')">
+        <div class="card-icon">🎙️</div>
+        <h3>Voice Generator</h3>
+        <p>Generate AI voiceovers.</p>
+      </div>
+      <div class="card" onclick="showPage('writing')">
+        <div class="card-icon">✍️</div>
+        <h3>AI Writing</h3>
+        <p>Write captions, scripts and articles.</p>
+      </div>
+      <div class="card" onclick="showPage('study')">
+        <div class="card-icon">📚</div>
+        <h3>Study Helper</h3>
+        <p>Understand lessons and concepts.</p>
+      </div>
+      <div class="card" onclick="showPage('photo')">
+        <div class="card-icon">🖼️</div>
+        <h3>Photo Editor</h3>
+        <p>Preview and prepare photos for editing.</p>
+      </div>
+      <div class="card" onclick="showPage('tools')">
+        <div class="card-icon">⚙️</div>
+        <h3>AI Tools</h3>
+        <p>Discover productivity tools.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAT -->
+  <section class="page" id="chat">
+    <h2 class="heading">✦ AI Chat</h2>
+    <p class="description">Your intelligent conversation assistant.</p>
+    <div class="tool-box">
+      <div id="chatMessages" class="tool-output">
+        Welcome to MINDORA AI! Connect an AI provider to start real conversations.
+      </div>
+      <textarea id="chatInput" placeholder="Ask MINDORA anything..."></textarea>
+      <div class="actions">
+        <button class="primary" onclick="sendChat()">Send Message ↑</button>
+        <button class="secondary" onclick="clearChat()">Clear Chat</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMAGE GENERATOR -->
+  <section class="page" id="image">
+    <h2 class="heading">🎨 AI Image Generator</h2>
+    <p class="description">Create artwork from text descriptions.</p>
+    <div class="tool-box">
+      <textarea id="imagePrompt" placeholder="Describe your image..."></textarea>
+      <select class="tool-input" id="imageStyle">
+        <option>Realistic</option>
+        <option>Cinematic</option>
+        <option>Anime</option>
+        <option>3D Animation</option>
+        <option>Digital Art</option>
+      </select>
+      <button class="primary" onclick="generate('image')">Generate Image</button>
+      <div id="imageOutput" class="tool-output">
+        Image generation service is not connected yet.
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO GENERATOR -->
+  <section class="page" id="video">
+    <h2 class="heading">🎬 AI Video Generator</h2>
+    <p class="description">Create videos from text prompts or reference images.</p>
+    <div class="tool-box">
+      <textarea id="videoPrompt" placeholder="Describe the video you want to create..."></textarea>
+      <select class="tool-input" id="videoDuration">
+        <option>5 seconds</option>
+        <option>10 seconds</option>
+        <option>15 seconds</option>
+        <option>30 seconds</option>
+      </select>
+      <select class="tool-input" id="videoRatio">
+        <option>9:16 Vertical</option>
+        <option>16:9 Landscape</option>
+        <option>1:1 Square</option>
+      </select>
+      <button class="primary" onclick="generate('video')">Generate Video</button>
+      <div id="videoOutput" class="tool-output">
+        AI video generation service is not connected yet.
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICE GENERATOR -->
+  <section class="page" id="voice">
+    <h2 class="heading">🎙️ AI Voice Generator</h2>
+    <p class="description">Prepare text for AI voiceovers.</p>
+    <div class="tool-box">
+      <textarea id="voiceText" placeholder="Enter your voiceover script..."></textarea>
+      <select class="tool-input" id="voiceStyle">
+        <option>Natural</option>
+        <option>Happy</option>
+        <option>Professional</option>
+        <option>Calm</option>
+        <option>Energetic</option>
+      </select>
+      <button class="primary" onclick="generate('voice')">Prepare Voice</button>
+      <div id="voiceOutput" class="tool-output">
+        Voice generation service is not connected yet.
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO EDITOR -->
+  <section class="page" id="photo">
+    <h2 class="heading">🖼️ AI Photo Editor</h2>
+    <p class="description">Upload and preview an image for editing.</p>
+    <div class="tool-box">
+      <input type="file" class="tool-input" id="photoFile" accept="image/*">
+      <img id="photoPreview" class="preview hidden" alt="Image preview">
+      <textarea id="photoPrompt" placeholder="Describe the edits you want..."></textarea>
+      <button class="primary" onclick="preparePhoto()">Prepare Edit</button>
+      <div id="photoOutput" class="tool-output">
+        Upload a photo to get started.
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section class="page" id="writing">
+    <h2 class="heading">✍️ AI Writing Assistant</h2>
+    <p class="description">Prepare content for social media and more.</p>
+    <div class="tool-box">
+      <select class="tool-input" id="writingType">
+        <option>Social Media Caption</option>
+        <option>Video Script</option>
+        <option>Blog Article</option>
+        <option>Product Description</option>
+        <option>Professional Email</option>
+        <option>Story</option>
+      </select>
+      <textarea id="writingPrompt" placeholder="What do you want to write?"></textarea>
+      <button class="primary" onclick="generate('writing')">Generate Writing</button>
+      <div id="writingOutput" class="tool-output">
+        AI writing service is not connected yet.
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDY -->
+  <section class="page" id="study">
+    <h2 class="heading">📚 Study Helper</h2>
+    <p class="description">Your learning and education workspace.</p>
+    <div class="tool-box">
+      <select class="tool-input" id="studySubject">
+        <option>English</option>
+        <option>Mathematics</option>
+        <option>Physics</option>
+        <option>Chemistry</option>
+        <option>Biology</option>
+        <option>Computer Science</option>
+        <option>Other</option>
+      </select>
+      <textarea id="studyQuestion" placeholder="Enter your question or topic..."></textarea>
+      <button class="primary" onclick="generate('study')">Explain Topic</button>
+      <div id="studyOutput" class="tool-output">
+        AI study service is not connected yet.
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="page" id="tools">
+    <h2 class="heading">⚙️ AI Tools</h2>
+    <p class="description">Your productivity toolkit.</p>
+    <div class="grid">
+      <div class="card" onclick="showPage('writing')">
+        <div class="card-icon">#️⃣</div>
+        <h3>Caption Writer</h3>
+        <p>Create social media captions.</p>
+      </div>
+      <div class="card" onclick="showPage('writing')">
+        <div class="card-icon">🎬</div>
+        <h3>Script Writer</h3>
+        <p>Prepare video scripts.</p>
+      </div>
+      <div class="card" onclick="showPage('study')">
+        <div class="card-icon">💡</div>
+        <h3>Topic Explainer</h3>
+        <p>Understand difficult topics.</p>
+      </div>
+      <div class="card" onclick="showPage('voice')">
+        <div class="card-icon">🔊</div>
+        <h3>Voiceover</h3>
+        <p>Prepare voiceover text.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="page" id="settings">
+    <h2 class="heading">⚙️ Settings</h2>
+    <p class="description">Manage your MINDORA workspace.</p>
+    <div class="tool-box">
+      <h3>Account</h3>
+      <p class="description" id="accountEmail">Not signed in</p>
+      <div class="notice">
+        This is a front-end demo account. Real secure login and cloud account management will be added with a backend.
+      </div>
+      <h3>Appearance</h3>
+      <p class="description">Dark + Purple + Blue theme</p>
+      <h3>Subscription</h3>
+      <p class="description">Free interface prototype</p>
+      <button class="secondary" onclick="logout()">Sign Out</button>
+    </div>
+  </section>
+
+  <div class="footer">
+    MINDORA AI © 2026 · Built by Umaiz Dogar<br>
+    One App. Endless Intelligence.
+  </div>
+
+  </div>
+</main>
+</div>
+
+<script>
+/* DEMO LOGIN - NOT SECURE AUTHENTICATION */
+const loginScreen=document.getElementById('loginScreen');
+const app=document.getElementById('app');
+
+document.getElementById('loginForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const email=document.getElementById('email').value.trim();
+  const password=document.getElementById('password').value;
+
+  if(!email || !password)return;
+
+  document.getElementById('avatar').textContent=email[0].toUpperCase();
+  document.getElementById('accountEmail').textContent=email;
+
+  loginScreen.classList.add('hidden');
+  app.classList.remove('hidden');
+});
+
+function logout(){
+  app.classList.add('hidden');
+  loginScreen.classList.remove('hidden');
+  document.getElementById('password').value='';
+}
+
+/* NAVIGATION */
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+
+  document.getElementById(page).classList.add('active');
+
+  const btn=document.querySelector('[data-page="'+page+'"]');
+  if(btn)btn.classList.add('active');
+
+  document.getElementById('sidebar').classList.remove('open');
+  window.scrollTo(0,0);
+}
+
+document.querySelectorAll('.nav-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>showPage(btn.dataset.page));
+});
+
+document.getElementById('mobileMenu').addEventListener('click',()=>{
+  document.getElementById('sidebar').classList.toggle('open');
+});
+
+/* AI CONNECTION PLACEHOLDER */
+function generate(type){
+  const outputs={
+    image:'imageOutput',
+    video:'videoOutput',
+    voice:'voiceOutput',
+    writing:'writingOutput',
+    study:'studyOutput'
+  };
+
+  const messages={
+    image:'Image generation needs an AI image provider connection. Your prompt is ready for integration.',
+    video:'Video generation needs an AI video provider connection. Your prompt and video settings are ready.',
+    voice:'Voice generation needs a text-to-speech provider connection. Your script is ready.',
+    writing:'Writing needs an AI language model connection. Your selected writing task is ready.',
+    study:'Study explanations need an AI language model connection. Your subject and question are ready.'
+  };
+
+  const output=document.getElementById(outputs[type]);
+  output.textContent=messages[type]+'\n\nNo generation has been performed yet.';
+}
+
+/* CHAT */
+function sendChat(){
+  const input=document.getElementById('chatInput');
+  const box=document.getElementById('chatMessages');
+  const text=input.value.trim();
+  if(!text)return;
+
+  box.textContent+='\\n\\nYou: '+text+
+  '\\n\\nMINDORA AI: AI connectivity is not configured yet. Connect a secure AI backend to receive real answers.';
+
+  inp
